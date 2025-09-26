@@ -1,0 +1,216 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Karla:ital,wght@0,200..800;1,200..800&family=Lexend+Deca:wght@100..900&family=Playfair:ital,opsz,wght@0,5..1200,700;1,5..1200,700&family=Prompt:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap");
+* {
+  font-family: "Rubik", sans-serif;
+  box-sizing: border-box;
+}
+body {
+  display: grid;
+  place-content: center;
+  height: 100vh;
+  background-color: hsl(226, 43%, 10%);
+}
+.container {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 225px 225px 225px 225px;
+  grid-template-rows: 200px 200px;
+  color: white;
+}
+.box1 {
+  grid-column: 1/2;
+  grid-row: 1/3;
+  background-color: hsl(235, 46%, 20%);
+  border-radius: 20px;
+}
+.box2 {
+  grid-column: 2/5;
+  grid-row: 1/2;
+  display: flex;
+  gap: 20px;
+}
+.box3 {
+  grid-column: 2/5;
+  grid-row: 2/3;
+  display: flex;
+  gap: 20px;
+}
+.box2 > div {
+  flex: 1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.box3 > div {
+  flex: 1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.back-block {
+  position: relative;
+}
+.foreground {
+  background-color: hsl(235, 46%, 20%);
+  height: 160px;
+  position: absolute;
+  bottom: 0;
+  width: 225px;
+  padding: 0 20px 20px 20px;
+  border-radius: 20px 20px 0 0;
+  z-index: 2;
+}
+.head {
+  display: flex;
+  width: 190px;
+  justify-content: space-between;
+  align-items: center;
+}
+.head img {
+  width: 10%;
+  height: 10%;
+  object-fit: cover;
+}
+.foreground h4 {
+  margin-top: 0px;
+  font-size: 40px;
+}
+.foreground p {
+  font-size: 15px;
+  margin-top: -40px;
+}
+.icon-top {
+  width: 70px;
+  height: 70px;
+  margin-top: -5px;
+  position: absolute;
+  right: 20px;
+}
+.box1 div {
+  background-color: hsl(246, 80%, 60%);
+  height: 275px;
+  z-index: 1;
+  padding: 20px;
+  border-radius: 20px;
+}
+.box1 p {
+  margin-left: 20px;
+}
+.last-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 190px;
+}
+
+/* Mobile Media Query for 480px and below */
+@media (max-width: 480px) {
+  body {
+    height: auto;
+    padding: 20px;
+    min-height: 100vh;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 15px;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .box1 {
+    grid-column: 1;
+    grid-row: 1;
+    height: auto;
+    width: 100%;
+  }
+
+  .box1 div {
+    height: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    height: 150px;
+  }
+
+  .box1 div img {
+    height: 40px;
+    width: 40px;
+  }
+
+  .box1 div h1 {
+    font-size: 20px;
+    margin: 0;
+  }
+
+  .box1 div p {
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .box1 > p {
+    margin: 15px 20px 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+
+  
+
+  .box2 {
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .box3 {
+    grid-column: 1;
+    grid-row: 3;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .back-block {
+    width: 100%;
+    min-height: 120px;
+  }
+
+  .foreground {
+    width: 100%;
+    height: 120px;
+    padding: 15px;
+    position: relative;
+  }
+
+  .head {
+    width: 100%;
+  }
+
+  .foreground h4 {
+    font-size: 28px;
+    margin-top: 10px;
+  }
+
+  .foreground p {
+    font-size: 13px;
+    margin-top: -20px;
+  }
+
+  .icon-top {
+    width: 50px;
+    height: 50px;
+    right: 15px;
+    top: 10px;
+  }
+
+ 
+  .box2 > div,
+  .box3 > div {
+    
+    width: 100%;
+    min-height: 120px;
+  }
+}
